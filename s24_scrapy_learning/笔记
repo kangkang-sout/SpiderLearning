@@ -1,0 +1,52 @@
+1、创建scrapy项目
+scrapy startproject s24_scrapy_learning (项目名)
+2、创建爬虫文件
+(1)在spiders文件夹中创建
+(2)scrapy genspider 爬虫文件的名字 要爬取的网址
+3、运行爬虫
+scrapy crawl 爬虫的名字
+4、spider 调试工具（ipyhton）
+scrapy shell 网址
+
+
+CrawlSpider
+链接提取器
+from scrapy.linkextractors import LinkExtractor
+link = LinkExtractor(allow = r'book/1188_\d+\.html')
+\d 表示数字的正则化
+In [5]: link.extract_links
+Out[5]: <bound method LxmlLinkExtractor.extract_links of <scrapy.linkextractors.lxmlhtml.LxmlLinkExtractor object at 0x0000020C3AAE1C08>>
+
+In [7]: link.extract_links(response)
+Out[7]:
+[Link(url='https://www.dushu.com/book/1188_2.html', text='2', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_3.html', text='3', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_4.html', text='4', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_5.html', text='5', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_6.html', text='6', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_7.html', text='7', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_8.html', text='8', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_9.html', text='9', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_10.html', text='10', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_11.html', text='11', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_12.html', text='12', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_13.html', text='13', fragment='', nofollow=False)]
+
+使用正则的方式提取链接
+In [15]: link1 = LinkExtractor(restrict_xpaths=r'//div[@class="pages"]/a')
+In [16]: link1.extract_links(response)
+Out[16]:
+[Link(url='https://www.dushu.com/book/1188_2.html', text='2', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_3.html', text='3', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_4.html', text='4', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_5.html', text='5', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_6.html', text='6', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_7.html', text='7', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_8.html', text='8', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_9.html', text='9', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_10.html', text='10', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_11.html', text='11', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_12.html', text='12', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_13.html', text='13', fragment='', nofollow=False),
+ Link(url='https://www.dushu.com/book/1188_2.html', text='下一页»', fragment='', nofollow=False)]
+
